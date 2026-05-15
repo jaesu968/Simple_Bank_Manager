@@ -1,0 +1,96 @@
+<div class="step-text">
+<p>Previously, we explored <a class="theory-lookup not-relevant" href="/learn/step/16052" target="_blank" title="In Kotlin, a generic class is a class that is parameterized over a type, allowing you to create reusable and flexible code. | To declare a generic class, you specify the type parameter inside angle brackets after the class name. This type parameter can represent any type, and the class declaration does not depend on the specific type. This means that the same class can be used with different data types, making the code more abstract and reusable. The type parameter is determined when you create an instance of the class or invoke a method.">generic classes</a> and their use of <a class="theory-lookup not-relevant" href="/learn/step/16052" target="_blank" title="In Kotlin, a type parameter is a named type that is used in a class, interface, or function declaration to make it work with different data types. | Type parameters are often used in generic programming, which allows for versatility and reusability of code. They are typically named using a single letter, such as T, E, K, or V, to distinguish them from regular class names. When creating an instance of a generic class, you need to provide a concrete type as a type argument, which can be inferred by the compiler if it's a standard type. Once the type argument is specified, you can invoke methods of the class using the provided type. If the class has multiple type parameters, you should specify them in order. Type parameters can be used as ordinary types inside the class body, such as a type for a field, constructor argument type, instance method argument, or return type.">type parameters</a> to write more reusable code. Now, let's turn our attention to <strong><a class="theory-lookup not-relevant" href="/learn/step/16052" target="_blank" title="In Kotlin, a generic function is a function that can operate on different data types, not just one. | It allows for more flexibility and reusability of the code. The type parameter is passed to the function and declares its return type. This type parameter can be specified both inside the parentheses and angle brackets. Generic functions can take or return values of non-generic types. They are used in algorithms that do not depend on the type they operate on, such as searching through an array, where the type of value stored in the array is irrelevant.">generic functions</a></strong>. These functions allow us to operate on various types while preserving <a class="theory-lookup not-relevant" href="/learn/step/16052" target="_blank" title="In Kotlin, type safety is a feature of the type system that ensures type compatibility and prevents operations that could cause runtime errors. | It is enforced at compile-time, meaning that any type-related errors will be caught before the code is executed. This is in contrast to dynamically typed languages, where type errors may only be discovered at runtime. In Kotlin, type safety is closely related to null safety, as the type system aims to prevent null reference exceptions. By making types non-nullable by default and requiring explicit nullability annotations, Kotlin helps developers avoid common bugs that result from null reference errors. Additionally, Kotlin's type system offers several mechanisms to handle nullable types securely, such as safe calls and the Elvis operator, which allow for null-checks and default values to be specified in a concise and type-safe way.">type safety</a>. Like their class counterparts, they rely on type parameters to provide this flexibility.</p>
+<p>Let's take a closer look!</p>
+<h5 id="declaring-generic-functions">Declaring generic functions</h5>
+<p>A generic function is declared using type parameter(s), which are enclosed in angle brackets <code class="language-kotlin">&lt; &gt;</code> before the function's name. The type parameters can then be used to specify the function's parameter types, <a class="theory-lookup not-relevant" href="/learn/step/16052" target="_blank" title="In Kotlin, a return type is the type of value that a function returns. | If a function does not return a value, its return type is denoted as `Unit`, which is a subtype of every known type in Kotlin. This is useful in situations where a function cannot return a value, such as when calculating a percentage with a denominator of zero. In such cases, returning `Nothing` indicates that the function will not return a value, rather than returning a null or other arbitrary value.">return type</a>, or both:</p>
+<pre><code class="language-kotlin">fun &lt;T&gt; foo(value: T): T {
+    return value
+}</code></pre>
+<p>In this example, <code class="language-kotlin">&lt;T&gt;</code> declares a type parameter named <code class="language-kotlin">T</code>. The function <code class="language-kotlin">foo</code> takes an argument of type <code class="language-kotlin">T</code> and returns a value of the same type. This allows the function to operate on any type, making it generic.</p>
+<p>Here's a more practical example:</p>
+<pre><code class="language-kotlin">fun &lt;T&gt; filterList(list: List&lt;T&gt;, predicate: (T) -&gt; Boolean): List&lt;T&gt; {
+    val filtered = mutableListOf&lt;T&gt;()
+    for (element in list) if (predicate(element)) filtered.add(element)
+    return filtered
+}</code></pre>
+<p><code class="language-kotlin">filterList</code> takes a list of type <code class="language-kotlin">T</code>, applies a provided condition to filter its elements, and returns a new list with the elements that satisfy the condition.</p>
+<p>It's important to understand the difference between declaring a type parameter and using that type parameter:</p>
+<ul><li><p><strong>Declaration with</strong> <code class="language-kotlin">&lt;T&gt;</code>: The <code class="language-kotlin">&lt;T&gt;</code> you see within angle brackets of a function or class is where you're declaring that <code class="language-kotlin">T</code> is a type parameter. It's like saying, "I'm going to use a type, and I will refer to it as <code class="language-kotlin">T</code> from now on".</p></li><li><p><strong>Usage</strong>: When you use <code class="language-kotlin">T</code> inside the function's parameter types, return type, or body (for instance, as in <code class="language-kotlin">List&lt;T&gt;</code>), you're now using that type parameter. Here, <code class="language-kotlin">T</code> is treated as an actual type. Therefore, <code class="language-kotlin">T</code> in <code class="language-kotlin">List&lt;T&gt;</code> is provided as a type argument.</p></li></ul>
+<p>To call this function we could write:</p>
+<pre><code class="language-kotlin">val numbers = listOf(1, 2, 3, 4, 5)
+val evenNumbers = filterList&lt;Int&gt;(numbers) { it % 2 == 0 }
+// Int explicitly specified as the type parameter</code></pre>
+<div class="alert alert-primary"><p>Admittedly, Kotlin's built-in <code class="language-kotlin">filter</code> function is cooler, but this will do for now, and we'll later improve it to make it closer to Kotlin's <code class="language-kotlin">filter</code>.</p></div>
+<p>When calling a generic function, you can explicitly specify the type argument(s) by putting them in angle brackets, like the snippet above uses <code class="language-kotlin">&lt;Int&gt;</code>. However, the Kotlin compiler can often infer the type arguments based on the context. This means you can usually omit them:</p>
+<pre><code class="language-kotlin">val names = listOf("Alice", "Bob", "", "Charlie", "")
+val nonEmptyNames = filterList(names) { it.isNotEmpty() }
+// The type String is inferred from the 'names' list, as it contains String elements</code></pre>
+<p>Like generic classes, generic functions can have multiple type parameters. These are separated by commas within the angle brackets:</p>
+<pre><code class="language-kotlin">fun &lt;T, U&gt; reversePair(pair: Pair&lt;T, U&gt;): Pair&lt;U, T&gt; {
+    return Pair(pair.second, pair.first)
+}</code></pre>
+<p>Kotlin 1.7.0 introduced the ability to use an <a class="theory-lookup not-relevant" href="/learn/step/16052" target="_blank" title="In Kotlin, an underscore is a shorthand character that represents a word boundary, specifically a boundary between an alphanumeric character or underscore and a non-alphanumeric character. | It does not match any specific character, but instead matches the boundary between an alphanumeric or underscore and a non-alphanumeric character, such as a whitespace character, or the start or end of a string. This can be used to match all words starting or ending with a specific character, or a character preceded and followed by non-alphanumeric characters.">underscore</a> <code class="language-kotlin">_</code> to automatically infer a type argument when other type arguments are explicitly specified. This can be helpful in situations where only one or some of the type arguments can be easily determined from the context, and you want to avoid repetition:</p>
+<pre><code class="language-kotlin">interface MyInterface&lt;T&gt;
+
+fun &lt;T, F : MyInterface&lt;T&gt;&gt; foo() {}
+
+fun main() {
+  foo&lt;_, MyInterface&lt;String&gt;&gt;() // The first type argument T will be inferred as String based on the second argument
+}</code></pre>
+<p>In this example, the second type argument <code class="language-kotlin">F</code> is explicitly provided as <code class="language-kotlin">MyInterface&lt;String&gt;</code>, therefore the first type argument <code class="language-kotlin">T</code> is inferred as <code class="language-kotlin">String</code>.</p>
+<h5 id="generic-methods">Generic methods</h5>
+<p>Classes can also define <a class="theory-lookup not-relevant" href="/learn/step/16052" target="_blank" title="In Kotlin, a generic method is a method that is parameterized over types, allowing it to operate on different data types while using the same code. | Generic methods, like generic classes, enable more abstract and reusable code by postponing the determination of the type until the method is invoked. This means that a single generic method can handle various data types in a unified way. For instance, a generic sorting method can accept a list of different types (e.g., integers, strings, or custom objects) and sort them accordingly, without the need for separate methods for each data type.">generic methods</a>, which are declared like regular generic functions and have access to other <a class="theory-lookup not-relevant" href="/learn/step/16052" target="_blank" title="In Kotlin, a class member is a component that belongs to a class and can be either a property or a function. | Class members can be accessed and used within the class they belong to. When it comes to functions, member functions are functions that are defined within a class and can access the class's fields. They are also called methods and are used to implement a common behavior for a set of objects that belong to the same class. Class members can also be nested classes, which are classes defined within another class. Inner classes, a type of nested class, can access the members of their outer class, while regular nested classes cannot.">class members</a> like any ordinary method. Let's take a look at an example with a non-generic class:</p>
+<pre><code class="language-kotlin">class Bar {
+    fun &lt;T&gt; foo(value: T): T {
+        // ...
+        return value
+    }
+}
+
+fun main() {
+    val bar = Bar()
+    val value = bar.foo("Hello!") // Type String inferred
+    println(value) // Output: Hello!
+}</code></pre>
+<p>Generic methods are more versatile when used within generic classes. This enables methods to interact with the class's type parameters:</p>
+<pre><code class="language-kotlin">class Box&lt;T&gt; {
+    private var item: T? = null
+
+    fun put(item: T) {
+        this.item = item
+    }
+
+    fun get(): T? = item
+
+    fun &lt;U&gt; transformItem(transformer: (T) -&gt; U): U? {
+        return item?.let(transformer)
+    }
+}</code></pre>
+<p>In this example, the method <code class="language-kotlin">transformItem</code> uses both the class’s type parameter <code class="language-kotlin">T</code> and its own type parameter <code class="language-kotlin">U</code>.</p>
+<h5 id="extension-functions">Extension functions</h5>
+<p>Kotlin <a class="theory-lookup not-relevant" href="/learn/step/16052" target="_blank" title="In Kotlin, an extension function is a function that can be called on an existing class as if it were a member of that class, but is actually defined outside of the class. | It allows developers to add new functionality to existing classes without modifying the original class code. Extension functions take the receiver object (the class they are extending) as the first argument, which is implicitly passed. They can take arguments and return values like regular functions. If a class has both a member function and an extension function with the same name and signature, the member function will take precedence.">extension functions</a> can be generic as well. Let’s improve our earlier <code class="language-kotlin">filterList</code> function by making it an extension function on <code class="language-kotlin">List</code>:</p>
+<pre><code class="language-kotlin">fun &lt;T&gt; List&lt;T&gt;.filterList(predicate: (T) -&gt; Boolean): List&lt;T&gt; {
+    val filtered = mutableListOf&lt;T&gt;()
+    for (element in this) if (predicate(element)) filtered.add(element)
+    return filtered
+}</code></pre>
+<p>Now, our <code class="language-kotlin">filterList</code> function is an extension function and can be used as follows:</p>
+<pre><code class="language-kotlin">val numbers = listOf(1, 2, 3, 4, 5)
+val oddNumbers = numbers.filterList { it % 2 != 0 }</code></pre>
+<p>Our <code class="language-kotlin">filterList</code> function now feels more like Kotlin's <code class="language-kotlin">filter</code>. However, it's not an exact replica, as Kotlin's <code class="language-kotlin">filter</code> is more versatile, designed to work with more than just lists of various element types.</p>
+<h5 id="type-safety">Type safety</h5>
+<p>Let's take a closer look at how generic functions help preserve type safety. Consider the following <code class="language-kotlin">filterList</code> function that uses <code class="language-kotlin">Any</code> instead of a type parameter:</p>
+<pre><code class="language-kotlin">fun List&lt;Any&gt;.filterList(predicate: (Any) -&gt; Boolean): List&lt;Any&gt; {
+    val filtered = mutableListOf&lt;Any&gt;()
+    for (element in this) if (predicate(element)) filtered.add(element)
+    return filtered
+}</code></pre>
+<p>Although this function works with lists containing different types of elements, it loses the original type information. For example, if you pass a <code class="language-kotlin">List&lt;String&gt;</code>, it returns a <code class="language-kotlin">List&lt;Any&gt;</code>, requiring you to cast it back to <code class="language-kotlin">List&lt;String&gt;</code>. As a result, the compiler cannot assist in catching type-related errors:</p>
+<pre><code class="language-kotlin">val scores = listOf(53, 67, 89, 99, 45, 78)
+val passedScores = scores.filterList { it as Int &gt;= 60 }
+// passedScores will be of type List&lt;Any&gt;, requiring a cast to List&lt;Int&gt; for further use as a list of integers
+val passedScoresAsInts = passedScores as List&lt;Int&gt;</code></pre>
+<p>Downcasting can lead to errors and compromises type safety, whereas generic functions allow you to preserve it.</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>Generic functions, like generic classes, are a key part of writing reusable code in Kotlin that also works with different types while preserving type safety. Generic functions use type parameters that are not specific to any type, thus promoting reuse. They are versatile and can be declared on their own, inside classes, and can be used as extension functions. While Kotlin supports implicit type arguments, explicit type arguments can be required in some cases where the type cannot be inferred. Using generics, you can maintain type safety while working with different types, and avoid unsafe operations such as casting which helps in reducing run time errors.</p>
+</div>

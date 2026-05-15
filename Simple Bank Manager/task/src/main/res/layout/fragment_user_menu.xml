@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+                                                   xmlns:app="http://schemas.android.com/apk/res-auto"
+                                                   xmlns:tools="http://schemas.android.com/tools"
+                                                   android:layout_width="match_parent"
+                                                   android:layout_height="match_parent"
+                                                   tools:context=".UserMenuFragment">
+
+    <!-- TODO: Update blank fragment layout -->
+    <TextView
+            android:id="@+id/userMenuWelcomeTextView"
+            android:layout_width="350dp"
+            android:layout_height="102dp"
+            android:textSize="36sp"
+            android:textAlignment="center"
+            android:text="" app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@+id/userMenuViewBalanceButton"
+            app:layout_constraintVertical_chainStyle="packed" app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" app:layout_constraintVertical_bias="0.0"
+            android:layout_marginTop="64dp" app:layout_constraintHorizontal_bias="0.5"/>
+    <Button
+            android:id="@+id/userMenuTransferFundsButton"
+            android:layout_width="320dp"
+            android:layout_height="wrap_content"
+            android:text="@string/transfer_funds"
+            app:layout_constraintTop_toBottomOf="@+id/userMenuViewBalanceButton"
+            app:layout_constraintBottom_toTopOf="@+id/userMenuExchangeCalculatorButton"
+            app:layout_constraintStart_toStartOf="parent" android:layout_marginStart="122dp"
+            android:layout_marginEnd="123dp" app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"/>
+    <Button
+            android:id="@+id/userMenuViewBalanceButton"
+            android:layout_width="320dp"
+            android:layout_height="wrap_content"
+            android:text="@string/view_balance"
+            app:layout_constraintTop_toBottomOf="@+id/userMenuWelcomeTextView"
+            app:layout_constraintBottom_toTopOf="@+id/userMenuTransferFundsButton"
+            app:layout_constraintStart_toStartOf="parent" android:layout_marginStart="132dp"
+            android:layout_marginEnd="133dp" app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"/>
+    <Button
+            android:id="@+id/userMenuPayBillsButton"
+            android:layout_width="320dp"
+            android:layout_height="wrap_content"
+            android:text="@string/pay_bills"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/userMenuExchangeCalculatorButton"
+            app:layout_constraintStart_toStartOf="parent" android:layout_marginStart="152dp"
+            android:layout_marginEnd="152dp" app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"/>
+    <Button
+            android:id="@+id/userMenuExchangeCalculatorButton"
+            android:layout_width="320dp"
+            android:layout_height="wrap_content"
+            android:text="@string/calculate_exchange"
+            app:layout_constraintTop_toBottomOf="@+id/userMenuTransferFundsButton"
+            app:layout_constraintBottom_toTopOf="@+id/userMenuPayBillsButton"
+            app:layout_constraintStart_toStartOf="parent" android:layout_marginStart="102dp"
+            android:layout_marginEnd="102dp" app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"/>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

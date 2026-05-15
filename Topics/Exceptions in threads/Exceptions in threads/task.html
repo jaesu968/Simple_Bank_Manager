@@ -1,0 +1,56 @@
+<div class="step-text">
+<p>As you know, programs can throw exceptions if there are mistakes in code. When you write your own custom threads, they can also throw different exceptions. In this topic, we will see how various threads behave when they have <a class="theory-lookup not-relevant" href="/learn/step/16422" rel="noopener noreferrer nofollow" target="_blank" title="In Kotlin, an unhandled exception refers to an exception that is not caught or handled by the program. | Unlike some other programming languages, Kotlin does not have checked exceptions, meaning that it does not force developers to catch or declare exceptions. Instead, all exceptions in Kotlin are unchecked, which means that they are not verified at compile-time. Unhandled exceptions in Kotlin typically result from programming mistakes, such as logic errors or incorrect use of an API. Examples of unhandled exceptions include division by zero, file not found, and other unexpected cases. If an unhandled exception occurs, it can cause the program to crash or produce incorrect results. Therefore, it is essential to handle exceptional events (exceptions) properly in your code to avoid unhandled exceptions. Proper handling of exceptions can help ensure that your program runs smoothly and produces the expected results.">unhandled exceptions</a> in code blocks.</p>
+<h5 id="threads-and-exceptions">Threads and Exceptions</h5>
+<p>If one of the threads in your program throws an exception that is not caught by any method within the invocation stack, the thread will be terminated. If such an exception occurs in a single-threaded program, the entire program will stop because the JVM terminates the running program as soon as there are no more <strong>non-daemon</strong> threads left.</p>
+<p>Here is a tiny example:</p>
+<pre><code class="language-kotlin">fun main() {
+    print(2 / 0)
+}</code></pre>
+<p>This program outputs:</p>
+<pre><code class="language-no-highlight">Exception in thread "main" java.lang.ArithmeticException: / by zero
+    at ExampleKt.main(example.kt:6)
+    at ExampleKt.main(example.kt)
+
+Process finished with exit code 1</code></pre>
+<p>The code <code class="language-kotlin">1</code> means that the process was finished with an error.</p>
+<p>If an error occurs inside a new thread we've created, the whole process will not be stopped:</p>
+<pre><code class="language-kotlin">fun main() {
+    val thread = CustomThread()
+    thread.start()
+    thread.join() // wait for the thread with an exception to terminate
+    println("I am printed!") // this line will be printed
+}
+
+
+class CustomThread : Thread() {
+    override fun run() {
+        println(2 / 0)
+    }
+}</code></pre>
+<p>Despite the uncaught exception, the program will be successfully completed.</p>
+<pre><code class="language-no-highlight">Exception in thread "Thread-2" java.lang.ArithmeticException: / by zero
+    at CustomThread.run(example.kt:14)
+I am printed!
+
+Process finished with exit code 0</code></pre>
+<p>The code <code class="language-kotlin">0</code> means that the process is successfully finished.</p>
+<p>What will happen if there is an error in the main thread while the custom thread code is correct? Let's see:</p>
+<pre><code class="language-kotlin">fun main() {
+    thread(block = {
+        println("Hello from the custom thread!")
+    })
+    print(2 / 0)
+    println("Hello from the main thread!")
+}</code></pre>
+<p>The output of the program will be the following:</p>
+<pre><code class="language-no-highlight">Exception in thread "main" java.lang.ArithmeticException: / by zero
+	at Thread_excKt.main(thread_exc.kt:7)
+	at Thread_excKt.main(thread_exc.kt)
+Hello from the custom thread!
+
+Process finished with exit code 1</code></pre>
+<p>As a result, the process was finished with an error (exit code <code class="language-kotlin">1</code>). The code after <code class="language-kotlin">print(2 / 0)</code> did not execute, but the block of code in the custom thread did. So, despite an exception in the main thread, custom threads always work correctly, even if the program finishes with an error.</p>
+<p>As you can see, exceptions in different threads are handled independently. While the process has a live non-daemon thread, it won't be stopped in case an uncaught exception occurs. Still, it is a good practice to <a class="theory-lookup not-relevant" href="/learn/step/16422" rel="noopener noreferrer nofollow" target="_blank" title="In Kotlin, handle exception refers to the process of dealing with and responding to exceptions during the execution of a program. | This is done using the `try` and `catch` keywords. The `try` block contains the code that may throw an exception, while the `catch` block contains the action to be taken when an exception occurs. When an exception occurs in the `try` block, the runtime system determines the first suitable `catch` block to handle it, starting from the top. It is best to handle exceptions in a method that has sufficient information to make the correct decision based on the exception.">handle exceptions</a> in threads.</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>In this topic, you've learned how threads can behave when they have unhandled exceptions. Remember that your program will work until all non-daemon threads are terminated and errors in custom threads finish the process of your program with exit code <code class="language-kotlin">1</code>. However, don't forget that handling exceptions is very important because they may lead to an unpredictable behavior of your code.</p>
+</div>
