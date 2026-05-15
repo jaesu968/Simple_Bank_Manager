@@ -1,18 +1,29 @@
-# course config files
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+*.iml
+
+# Gradle / Android build artifacts
+.gradle/
+build/
+**/build/
+local.properties
+captures/
+
+# Binary outputs
+*.apk
+*.aab
+*.jar
+
+# HyperSkill course metadata
 *.yaml
 
-# gradle
-.gradle/
-build
-
-
-# idea config
-.idea
-
-# old stages
+# Keep only the active project stage checked in
 /Simple Bank Manager/*
 !/Simple Bank Manager/task/
 /Simple Bank Manager/task/*
-!/Simple Bank Manager/task/src
+!/Simple Bank Manager/task/src/
 !/Simple Bank Manager/task/build.gradle
-!/Simple Bank Manager/task/test
+!/Simple Bank Manager/task/test/
